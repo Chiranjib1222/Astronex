@@ -9,10 +9,6 @@ from routes.overview import router as overview_router
 from routes.prediction import router as prediction_router
 
 
-# ==========================================
-# ASTRONEX FASTAPI APPLICATION
-# ==========================================
-
 app = FastAPI(
     title="ASTRONEX API",
     description="AI-Powered Space Weather Intelligence",
@@ -20,39 +16,31 @@ app = FastAPI(
 )
 
 
-# ==========================================
 # CORS CONFIGURATION
-# ==========================================
-
 app.add_middleware(
     CORSMiddleware,
+
+    # Main frontend and local development URLs
     allow_origins=[
-        # Local development
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-
-        # Vercel production deployment
         "https://astronex-six.vercel.app",
-
-        # Latest Vercel deployment
         "https://astronex-jv323tlc8-hexa-elites1.vercel.app",
     ],
+
+    # Allow Vercel preview deployment domains
+    allow_origin_regex=r"https://.*\.vercel\.app",
+
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-# ==========================================
 # REGISTER API ROUTERS
-# ==========================================
-
 app.include_router(solar_router)
-
 app.include_router(cme_router)
-
 app.include_router(noaa_router)
-
 app.include_router(overview_router)
 
 app.include_router(
@@ -62,10 +50,7 @@ app.include_router(
 )
 
 
-# ==========================================
 # ROOT ENDPOINT
-# ==========================================
-
 @app.get("/")
 def home():
     return {
