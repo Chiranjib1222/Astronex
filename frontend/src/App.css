@@ -1,0 +1,3017 @@
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: transparent !important;
+  color: #f7f9ff;
+  display: flex;
+}
+/* Keep the video behind the dashboard */
+.app-shell > *:not(.video-background) {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar {
+  width: 245px;
+  background: #0b1221;
+  border-right: 1px solid #1e293b;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 55px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #102d48;
+  color: #38bdf8;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+
+.brand span,
+.eyebrow {
+  color: #7d91ad;
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  font-weight: 700;
+}
+
+.nav-label {
+  color: #64748b;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin: 0 0 14px 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 12px;
+  margin-bottom: 7px;
+  color: #91a2ba;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.nav-item.active {
+  color: #7dd3fc;
+  background: #10243b;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #7d91ad;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  display: inline-block;
+  box-shadow: 0 0 10px #34d399;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 35px 42px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.topbar h1 {
+  font-size: 29px;
+  margin: 9px 0;
+}
+
+.topbar p {
+  color: #8290a8;
+  font-size: 13px;
+  margin: 0;
+}
+
+.refresh-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  background: #10243b;
+  border: 1px solid #244463;
+  border-radius: 9px;
+  color: #7dd3fc;
+  cursor: pointer;
+}
+
+.refresh-button:hover {
+  background: #173653;
+}
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(110deg, #10233b, #111a2d);
+  border: 1px solid #263d5a;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 32px;
+}
+
+.status-symbol {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #163653;
+  color: #38bdf8;
+  border-radius: 12px;
+}
+
+.status-banner h2 {
+  font-size: 21px;
+  margin: 5px 0;
+}
+
+.status-banner p {
+  margin: 0;
+  font-size: 12px;
+  color: #91a2ba;
+}
+
+.risk-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-left: auto;
+  box-shadow: 0 0 15px currentColor;
+}
+
+.section-heading,
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.section-heading {
+  margin-bottom: 17px;
+}
+
+.section-heading h2,
+.panel-heading h3 {
+  margin: 6px 0 0;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+}
+
+.live-label {
+  color: #34d399;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.metric-card,
+.panel {
+  background: #0d1627;
+  border: 1px solid #1e2d44;
+  border-radius: 13px;
+}
+
+.metric-card {
+  padding: 20px;
+}
+
+.metric-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  margin-bottom: 17px;
+}
+
+.metric-icon svg {
+  width: 19px;
+}
+
+.metric-icon.orange {
+  color: #fb923c;
+  background: #3b251c;
+}
+
+.metric-icon.purple {
+  color: #c084fc;
+  background: #302044;
+}
+
+.metric-icon.blue {
+  color: #38bdf8;
+  background: #123149;
+}
+
+.metric-icon.green {
+  color: #34d399;
+  background: #12352d;
+}
+
+.metric-label {
+  color: #8192aa;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.metric-value {
+  font-size: 29px;
+  font-weight: 700;
+  margin: 10px 0 6px;
+}
+
+.metric-value small {
+  color: #8da0b9;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.metric-description {
+  color: #71839d;
+  font-size: 11px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.panel {
+  padding: 22px;
+}
+
+.panel-heading {
+  margin-bottom: 20px;
+}
+
+.panel-heading h3 {
+  font-size: 16px;
+}
+
+.panel-heading > svg {
+  color: #7189a8;
+}
+
+.chart-container {
+  width: 100%;
+  height: 245px;
+}
+
+.kp-display {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.kp-number {
+  font-size: 66px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.kp-display span {
+  color: #8290a8;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.risk-result {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 12px;
+  background: #111c2e;
+  border-radius: 8px;
+}
+
+.panel-description {
+  color: #8192aa;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+.events-panel {
+  margin-bottom: 25px;
+}
+
+.event-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.event-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 0;
+  border-bottom: 1px solid #1e2d44;
+}
+
+.event-row:last-child {
+  border-bottom: 0;
+}
+
+.event-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: #fb923c;
+  background: #3b251c;
+  border-radius: 9px;
+}
+
+.event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.event-info strong {
+  font-size: 13px;
+}
+
+.event-info span {
+  font-size: 11px;
+  color: #8192aa;
+}
+
+.event-badge {
+  font-size: 10px;
+  color: #fdba74;
+  background: #3b251c;
+  padding: 6px 9px;
+  border-radius: 6px;
+}
+
+.empty-state {
+  color: #8192aa;
+  font-size: 12px;
+  padding: 30px 5px;
+  text-align: center;
+}
+
+.notice,
+.error-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 9px;
+  margin-bottom: 18px;
+  font-size: 12px;
+}
+
+.notice {
+  color: #7dd3fc;
+  background: #10243b;
+}
+
+.error-notice {
+  color: #fda4af;
+  background: #351923;
+  border: 1px solid #713344;
+}
+
+.error-notice button {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid #9f5261;
+  color: #fecdd3;
+  border-radius: 6px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #64748b;
+  font-size: 10px;
+  padding: 15px 0;
+  border-top: 1px solid #1e293b;
+}
+
+@media (max-width: 1050px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    padding: 24px 16px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .metric-card {
+    padding: 14px;
+  }
+
+  .metric-value {
+    font-size: 23px;
+  }
+
+  .status-banner {
+    padding: 15px;
+  }
+
+  footer {
+    flex-direction: column;
+  }
+}
+.india-panel {
+  margin-top: 24px;
+}
+
+.india-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px;
+  margin: 20px 0;
+  border: 1px solid #263b59;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.india-summary h2 {
+  margin: 10px 0 6px;
+  font-size: 24px;
+}
+
+.india-summary p,
+.impact-card p {
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.india-kp {
+  text-align: center;
+  min-width: 90px;
+}
+
+.india-kp span {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.india-kp strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 32px;
+  color: #38bdf8;
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.impact-card {
+  padding: 18px;
+  background: #111b2d;
+  border: 1px solid #263249;
+  border-radius: 12px;
+}
+
+.impact-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #38bdf8;
+}
+
+.impact-card h4 {
+  margin: 18px 0 8px;
+}
+
+.impact-status {
+  font-size: 10px;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #18352f;
+  color: #34d399;
+}
+
+.impact-status.watch {
+  background: #42351d;
+  color: #fbbf24;
+}
+
+.impact-status.elevated {
+  background: #47232d;
+  color: #fb7185;
+}
+
+@media (max-width: 900px) {
+  .impact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .impact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .india-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.india-map-panel {
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.india-map-wrapper {
+  margin-top: 20px;
+}
+
+.map-information {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.map-information h3 {
+  margin: 8px 0;
+}
+
+.map-information p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.map-global-status {
+  text-align: center;
+  min-width: 80px;
+}
+
+.map-global-status span {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.map-global-status strong {
+  display: block;
+  margin-top: 5px;
+  color: #38bdf8;
+  font-size: 26px;
+}
+
+.india-map-container {
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+  border: 1px solid #263249;
+  border-radius: 14px;
+}
+
+.india-leaflet-map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 18px 0;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.map-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.routine-dot {
+  background: #34d399;
+}
+
+.watch-dot {
+  background: #fbbf24;
+}
+
+.elevated-dot {
+  background: #fb7185;
+}
+
+.station-popup {
+  min-width: 180px;
+  color: #172033;
+}
+
+.station-popup p {
+  margin: 7px 0;
+  font-size: 12px;
+}
+
+.station-popup small {
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .india-map-container {
+    height: 350px;
+  }
+
+  .map-information {
+    align-items: flex-start;
+  }
+
+  .map-legend {
+    gap: 12px;
+  }
+}
+
+/* CME EVENTS EXPLORER */
+
+.cme-explorer {
+  margin-top: 24px;
+}
+
+.cme-refresh-button,
+.cme-error button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #17243a;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.cme-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cme-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 30px;
+  color: #94a3b8;
+}
+
+.cme-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.cme-stat {
+  padding: 17px;
+  background: #111b2d;
+  border: 1px solid #263249;
+  border-radius: 12px;
+}
+
+.cme-stat svg {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.cme-stat span,
+.cme-event-metrics span,
+.cme-detail-grid span {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.cme-stat strong {
+  display: block;
+  font-size: 22px;
+  color: #f1f5f9;
+}
+
+.cme-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.cme-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  padding: 0 13px;
+  background: #111b2d;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  color: #94a3b8;
+}
+
+.cme-search input {
+  width: 100%;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+}
+
+.cme-toolbar select {
+  padding: 11px;
+  background: #111b2d;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  color: white;
+}
+
+.cme-results-heading {
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.cme-event-list {
+  display: grid;
+  gap: 12px;
+}
+
+.cme-event-card {
+  background: #111b2d;
+  border: 1px solid #263249;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cme-event-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 18px;
+}
+
+.cme-event-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #30244a;
+  color: #c084fc;
+}
+
+.cme-event-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.cme-event-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cme-event-title-row h4 {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.cme-event-type {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #24344d;
+  color: #7dd3fc;
+  font-size: 10px;
+}
+
+.cme-event-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 9px 0 16px;
+}
+
+.cme-event-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cme-event-metrics strong {
+  display: block;
+  color: #e2e8f0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cme-impact-status {
+  margin: 14px 0 0;
+  color: #fbbf24;
+  font-size: 12px;
+}
+
+.cme-expand-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #17243a;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.cme-event-details {
+  padding: 18px;
+  border-top: 1px solid #263249;
+  background: #0c1526;
+}
+
+.cme-event-details h5 {
+  margin: 0 0 10px;
+  color: #7dd3fc;
+  font-size: 13px;
+}
+
+.cme-event-details > p {
+  color: #aab7ca;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.cme-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.cme-detail-grid strong {
+  color: #e2e8f0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cme-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.cme-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #38bdf8;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.cme-links a:hover {
+  text-decoration: underline;
+}
+
+.cme-disclaimer,
+.cme-footer-note {
+  color: #8290a8;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+.cme-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  margin: 15px 0;
+  border: 1px solid #7f1d1d;
+  border-radius: 9px;
+  background: #351923;
+  color: #fecaca;
+  font-size: 12px;
+}
+
+.cme-error span {
+  flex: 1;
+}
+
+@media (max-width: 700px) {
+  .cme-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cme-toolbar {
+    flex-direction: column;
+  }
+
+  .cme-event-main {
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .cme-event-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .cme-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SIDEBAR NAVIGATION BUTTONS */
+
+.nav-item {
+  width: 100%;
+  border: none;
+  text-align: left;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+.nav-item:hover {
+  background: #14243a;
+}
+
+.nav-item.active {
+  background: #122840;
+  color: #38bdf8;
+}
+
+/* SOLAR ACTIVITY EXPLORER */
+
+.solar-explorer {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.solar-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.solar-stat-card {
+  padding: 19px;
+  border: 1px solid #263249;
+  border-radius: 12px;
+  background: #111b2d;
+}
+
+.solar-stat-card svg {
+  color: #fbbf24;
+  margin-bottom: 12px;
+}
+
+.solar-stat-card span,
+.solar-stat-card small {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.solar-stat-card strong {
+  display: block;
+  color: #f1f5f9;
+  font-size: 27px;
+  margin: 7px 0;
+}
+
+.solar-guide,
+.solar-events-panel {
+  margin-top: 0;
+}
+
+.flare-scale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.flare-scale-item {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 8px;
+  background: #111b2d;
+  border: 1px solid #263249;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.flare-scale-item strong {
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.flare-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 29px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.flare-a {
+  background: #1e3a8a;
+  color: #bfdbfe;
+}
+
+.flare-b {
+  background: #164e63;
+  color: #a5f3fc;
+}
+
+.flare-c {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+.flare-m {
+  background: #78350f;
+  color: #fde68a;
+}
+
+.flare-x {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+.flare-unknown {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+.solar-toolbar {
+  display: flex;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.solar-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  padding: 0 13px;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  background: #111b2d;
+  color: #94a3b8;
+}
+
+.solar-search input {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+}
+
+.solar-toolbar select {
+  padding: 11px;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  background: #111b2d;
+  color: white;
+}
+
+.solar-results-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #94a3b8;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.solar-event-list {
+  display: grid;
+  gap: 12px;
+}
+
+.solar-event-card {
+  overflow: hidden;
+  border: 1px solid #263249;
+  border-radius: 12px;
+  background: #111b2d;
+}
+
+.solar-event-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 17px;
+}
+
+.solar-event-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #392b1a;
+  color: #fbbf24;
+}
+
+.solar-event-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.solar-event-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.solar-event-title h4 {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 15px;
+}
+
+.solar-event-content > p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 9px 0;
+}
+
+.solar-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #8290a8;
+  font-size: 11px;
+}
+
+.solar-expand-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #17243a;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.solar-event-details {
+  padding: 18px;
+  border-top: 1px solid #263249;
+  background: #0c1526;
+}
+
+.solar-event-details h5 {
+  margin: 0 0 15px;
+  color: #7dd3fc;
+  font-size: 13px;
+}
+
+.solar-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.solar-detail-grid span {
+  display: block;
+  margin-bottom: 6px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.solar-detail-grid strong {
+  color: #e2e8f0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.solar-event-note {
+  color: #aab7ca;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 17px;
+}
+
+.solar-nasa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: #38bdf8;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.solar-nasa-link:hover {
+  text-decoration: underline;
+}
+
+.solar-footer-note {
+  margin-top: 18px;
+  color: #8290a8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .solar-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .solar-toolbar {
+    flex-direction: column;
+  }
+
+  .flare-scale {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .flare-scale-item {
+    padding: 12px 3px;
+  }
+
+  .flare-scale-item strong {
+    font-size: 10px;
+  }
+
+  .solar-event-main {
+    gap: 9px;
+    padding: 13px;
+  }
+
+  .solar-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================
+   ASTRONEX AI PREDICTION PAGE
+===================================== */
+
+.prediction-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.prediction-hero {
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: linear-gradient(120deg, #111c38, #172b4d);
+}
+
+.prediction-hero h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  font-size: 23px;
+}
+
+.prediction-hero h2 svg {
+  color: #8b9cff;
+}
+
+.prediction-hero p {
+  color: #aebbd2;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.prediction-model-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #8ea9ff;
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.prediction-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.prediction-stat-card {
+  background: #111a2e;
+  border: 1px solid #25344e;
+  border-radius: 13px;
+  padding: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.prediction-stat-card svg {
+  color: #8da5ff;
+}
+
+.prediction-stat-card span {
+  color: #aab7cf;
+  font-size: 12px;
+}
+
+.prediction-stat-card strong {
+  font-size: 29px;
+}
+
+.prediction-stat-card small {
+  color: #8290a9;
+  font-size: 11px;
+}
+
+.prediction-stat-card.risk-high svg {
+  color: #ff7777;
+}
+
+.prediction-stat-card.risk-moderate svg {
+  color: #ffbd64;
+}
+
+.prediction-stat-card.risk-low svg {
+  color: #62d6a0;
+}
+
+.prediction-events-panel {
+  padding: 22px;
+}
+
+.prediction-event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.prediction-event-card {
+  background: #0c1425;
+  border: 1px solid #27344c;
+  border-radius: 12px;
+  padding: 19px;
+}
+
+.prediction-event-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.prediction-event-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #1b2b4a;
+  border-radius: 10px;
+  color: #9db2ff;
+}
+
+.prediction-event-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.prediction-event-info h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.prediction-event-info span {
+  display: block;
+  color: #8494ad;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.prediction-risk-badge {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.prediction-risk-high {
+  color: #ff8585;
+  background: #47252d;
+}
+
+.prediction-risk-moderate {
+  color: #ffc36e;
+  background: #49351f;
+}
+
+.prediction-risk-low {
+  color: #66dfa7;
+  background: #183e35;
+}
+
+.prediction-risk-unknown {
+  color: #c2c9d5;
+  background: #303949;
+}
+
+.prediction-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 21px;
+  padding-top: 17px;
+  border-top: 1px solid #27344c;
+}
+
+.prediction-detail-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.prediction-detail-grid span {
+  color: #8494ad;
+  font-size: 10px;
+}
+
+.prediction-detail-grid strong {
+  color: #e0e8f8;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.prediction-explanation {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px;
+  background: #19243a;
+  border-radius: 8px;
+  color: #b6c5df;
+}
+
+.prediction-explanation svg {
+  flex-shrink: 0;
+  color: #ffbd64;
+}
+
+.prediction-explanation p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.prediction-nasa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+  color: #91adff;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.prediction-nasa-link:hover {
+  color: white;
+}
+
+.prediction-footer {
+  margin-top: 20px;
+  color: #8494ad;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.prediction-method-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #92a3bf;
+  font-size: 11px;
+}
+
+.prediction-loading,
+.prediction-error {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #a9bbdf;
+}
+
+.prediction-error button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 7px;
+  background: #293d65;
+  color: white;
+  cursor: pointer;
+}
+
+.prediction-inline-error {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffbd64;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .prediction-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .prediction-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .prediction-hero h2 {
+    font-size: 19px;
+  }
+
+  .prediction-stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .prediction-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prediction-event-card {
+    padding: 13px;
+  }
+}
+
+/* =================================
+   ASTRONEX SOLAR FLARE THEME
+================================= */
+
+:root {
+  --solar-orange: #ff8a35;
+  --solar-amber: #ffbd69;
+  --solar-border: rgba(255, 155, 75, 0.25);
+  --solar-glass: rgba(12, 13, 22, 0.48);
+  --solar-glass-strong: rgba(9, 10, 18, 0.72);
+}
+
+body {
+  background: #05060b !important;
+  color: #fff2e5;
+}
+
+/* Dashboard surfaces */
+.sidebar,
+.main-content,
+.topbar,
+header,
+.dashboard-section {
+  background: transparent !important;
+}
+
+/* Glass panels */
+.metric-card,
+.stat-card,
+.chart-card,
+.panel,
+.content-card,
+.event-card {
+  background: var(--solar-glass) !important;
+  border: 1px solid var(--solar-border) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+}
+
+/* Orange highlights */
+.metric-card h2,
+.stat-card h2,
+.section-title,
+.active {
+  color: var(--solar-amber);
+}
+
+/* Buttons */
+button {
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  border-color: var(--solar-orange);
+  box-shadow: 0 0 15px rgba(255, 138, 53, 0.2);
+}
+
+/* Borders and separators */
+hr,
+.divider {
+  border-color: var(--solar-border);
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+  background: rgba(8, 10, 18, 0.75) !important;
+  border: 1px solid var(--solar-border) !important;
+  color: #fff2e5 !important;
+}
+
+/* Keep text readable */
+p,
+span,
+label {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 768px) {
+  .video-background {
+    object-position: center;
+  }
+}
+
+/* =========================================
+   ASTRONEX FULL-SCREEN VIDEO THEME
+   FRONTEND ONLY
+========================================= */
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: transparent !important;
+  color: #edf4ff;
+}
+
+.sidebar,
+.main-content {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar {
+  background: rgba(5, 10, 29, 0.48) !important;
+  border-right: 1px solid rgba(125, 180, 255, 0.20);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.main-content {
+  background: transparent !important;
+}
+
+/* Transparent glass surfaces */
+.metric-card,
+.panel,
+.status-banner,
+.impact-card,
+.cme-stat,
+.cme-event-card,
+.solar-stat-card,
+.solar-event-card,
+.prediction-stat-card,
+.prediction-event-card {
+  background: rgba(9, 16, 39, 0.58) !important;
+  border: 1px solid rgba(116, 166, 255, 0.23) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.20);
+}
+
+/* Header */
+.topbar h1 {
+  color: #ffffff;
+  text-shadow: 0 2px 18px rgba(90, 150, 255, 0.28);
+}
+
+.topbar p,
+.panel-description {
+  color: #b5c5e2;
+}
+
+/* Cosmic blue and violet highlights */
+.eyebrow {
+  color: #9ebaff;
+}
+
+.nav-item.active {
+  color: #b7d7ff;
+  background: rgba(63, 117, 220, 0.22) !important;
+  border: 1px solid rgba(115, 166, 255, 0.25);
+}
+
+.nav-item:hover {
+  background: rgba(78, 115, 190, 0.20);
+}
+
+.refresh-button {
+  background: rgba(35, 75, 145, 0.30);
+  border: 1px solid rgba(115, 166, 255, 0.35);
+  color: #c6ddff;
+}
+
+.refresh-button:hover {
+  background: rgba(60, 105, 190, 0.40);
+}
+
+/* Chart and data readability */
+.metric-label,
+.metric-description,
+.event-info span,
+.empty-state {
+  color: #b0bfd9;
+}
+
+.metric-value,
+.panel-heading h3,
+.section-heading h2 {
+  color: #f2f6ff;
+}
+
+/* Input surfaces */
+.cme-search,
+.solar-search,
+.cme-toolbar select,
+.solar-toolbar select {
+  background: rgba(7, 13, 32, 0.72);
+  border-color: rgba(116, 166, 255, 0.25);
+}
+
+/* Avoid transparent map tiles */
+.india-map-container {
+  background: #101a30;
+}
+
+/* Footer */
+footer {
+  border-color: rgba(116, 166, 255, 0.20);
+  color: #a6b8d7;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .main-content {
+    background: transparent !important;
+  }
+}
+
+/* =========================================================
+   ASTRONEX — CINEMATIC SOLAR UNIVERSE THEME
+   Video-first glassmorphism dashboard
+========================================================= */
+
+:root {
+  --space-black: #030611;
+  --space-navy: #080e20;
+
+  --solar-orange: #ff7628;
+  --solar-gold: #ffbd59;
+  --solar-yellow: #ffe2a0;
+
+  --cosmic-blue: #69baff;
+  --cosmic-cyan: #65e5ed;
+  --cosmic-violet: #a58aff;
+
+  --glass-bg: rgba(5, 12, 29, 0.62);
+  --glass-bg-strong: rgba(5, 10, 24, 0.82);
+
+  --glass-border: rgba(255, 190, 112, 0.19);
+  --glass-border-blue: rgba(105, 186, 255, 0.20);
+
+  --text-primary: #f5f7ff;
+  --text-secondary: #aebbd1;
+  --text-muted: #7888a4;
+
+  --solar-glow: 0 0 28px rgba(255, 118, 40, 0.16);
+  --blue-glow: 0 0 28px rgba(80, 165, 255, 0.13);
+}
+
+/* GLOBAL FOUNDATION */
+
+html {
+  min-height: 100%;
+  background: var(--space-black);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text-primary);
+  background: var(--space-black);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  color: var(--text-primary);
+  background: transparent !important;
+}
+
+/* Keep dashboard content above the video */
+
+.app-shell > *:not(.video-background) {
+  position: relative;
+  z-index: 1;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  background: rgba(4, 8, 20, 0.76) !important;
+  border-right: 1px solid var(--glass-border) !important;
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  box-shadow: 12px 0 45px rgba(0, 0, 0, 0.20);
+}
+
+.sidebar,
+.sidebar * {
+  color: var(--text-primary);
+}
+
+.sidebar button,
+.sidebar a {
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.sidebar button:hover,
+.sidebar a:hover {
+  background: rgba(255, 139, 65, 0.12);
+  color: var(--solar-gold);
+}
+
+.sidebar button.active,
+.sidebar a.active,
+.sidebar .active {
+  color: var(--solar-gold) !important;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 126, 47, 0.20),
+    rgba(255, 190, 90, 0.055)
+  ) !important;
+  border-color: rgba(255, 177, 92, 0.25);
+  box-shadow: inset 3px 0 0 var(--solar-orange);
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  min-width: 0;
+  background: transparent !important;
+}
+
+/* TOP BAR */
+
+.topbar {
+  background: rgba(4, 8, 20, 0.58) !important;
+  border-bottom: 1px solid rgba(255, 190, 112, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* GLASS PANELS */
+
+.metric-card,
+.panel,
+.status-banner,
+.impact-card,
+.cme-stat,
+.cme-event-card,
+.solar-stat-card,
+.solar-event-card,
+.prediction-stat-card,
+.prediction-event-card,
+.dashboard-section,
+.chart-container,
+.chart-card {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 16px;
+  backdrop-filter: blur(17px) saturate(130%);
+  -webkit-backdrop-filter: blur(17px) saturate(130%);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.metric-card:hover,
+.panel:hover,
+.impact-card:hover,
+.cme-event-card:hover,
+.solar-event-card:hover,
+.prediction-event-card:hover {
+  border-color: rgba(255, 172, 93, 0.38) !important;
+  box-shadow: var(--solar-glow), 0 15px 40px rgba(0, 0, 0, 0.24);
+}
+
+/* HEADINGS */
+
+h1,
+h2,
+h3,
+h4,
+.section-title {
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  text-shadow: 0 0 28px rgba(255, 155, 75, 0.15);
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+/* SOLAR ACCENTS */
+
+.metric-value,
+.highlight,
+.solar-highlight {
+  color: var(--solar-gold) !important;
+  text-shadow: 0 0 18px rgba(255, 155, 65, 0.18);
+}
+
+.metric-label,
+.muted,
+.subtitle,
+.description {
+  color: var(--text-secondary);
+}
+
+/* BUTTONS */
+
+button {
+  transition: all 0.22s ease;
+}
+
+button.primary,
+.primary-button,
+.refresh-button {
+  color: #160b06 !important;
+  background: linear-gradient(
+    115deg,
+    #ff7628,
+    #ffc05f
+  ) !important;
+  border: 1px solid rgba(255, 221, 170, 0.35) !important;
+  box-shadow: 0 5px 22px rgba(255, 115, 35, 0.20);
+}
+
+button.primary:hover,
+.primary-button:hover,
+.refresh-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(255, 115, 35, 0.34);
+}
+
+button:not(.primary):not(.primary-button),
+.secondary-button {
+  border-color: rgba(255, 190, 112, 0.22);
+}
+
+button:not(.primary):not(.primary-button):hover,
+.secondary-button:hover {
+  border-color: var(--solar-orange);
+  color: var(--solar-gold);
+}
+
+/* INPUTS AND SELECTS */
+
+input,
+select,
+textarea {
+  color: var(--text-primary) !important;
+  background: rgba(3, 8, 22, 0.78) !important;
+  border: 1px solid rgba(105, 186, 255, 0.23) !important;
+  border-radius: 9px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--solar-orange) !important;
+  box-shadow: 0 0 0 3px rgba(255, 118, 40, 0.12);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* TABLES */
+
+table {
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+th {
+  color: var(--solar-gold);
+  background: rgba(255, 140, 50, 0.075);
+}
+
+td,
+th {
+  border-color: rgba(255, 255, 255, 0.075);
+}
+
+tr:hover td {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* CHARTS */
+
+.recharts-cartesian-grid line {
+  stroke: rgba(180, 200, 230, 0.12);
+}
+
+.recharts-text {
+  fill: #aebbd1;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(5, 10, 24, 0.96) !important;
+  border: 1px solid rgba(255, 190, 112, 0.24) !important;
+  border-radius: 10px;
+}
+
+/* STATUS INDICATORS */
+
+.status-live,
+.live-indicator {
+  color: var(--cosmic-cyan);
+}
+
+.status-live::before,
+.live-indicator::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--cosmic-cyan);
+  box-shadow: 0 0 12px var(--cosmic-cyan);
+}
+
+/* SCROLLBAR */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 147, 69, 0.48) rgba(4, 8, 20, 0.35);
+}
+
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+  background: rgba(4, 8, 20, 0.35);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 147, 69, 0.48);
+  border-radius: 20px;
+}
+
+/* FOOTER */
+
+footer {
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 190, 112, 0.12);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .video-background {
+    object-position: center;
+  }
+
+  .sidebar {
+    background: rgba(4, 8, 20, 0.92) !important;
+  }
+
+  .metric-card,
+  .panel,
+  .impact-card,
+  .cme-event-card,
+  .solar-event-card,
+  .prediction-event-card {
+    backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px);
+  }
+}
+
+@media (max-width: 600px) {
+  .app-shell::before {
+    background: rgba(3, 6, 17, 0.62);
+  }
+
+  .metric-card,
+  .panel,
+  .impact-card {
+    border-radius: 12px;
+  }
+}
+
+/* =========================================================
+   ASTRONEX — WHITE COSMIC GLASS THEME
+   Video background compatible
+   Frontend styling only — no API/ML changes
+========================================================= */
+
+:root {
+  --aura-white: #ffffff;
+  --aura-text: #f7f9ff;
+  --aura-muted: #d0d9e8;
+  --aura-dim: #a9b8cc;
+
+  --aura-gold: #ffe2a8;
+  --aura-orange: #ffad70;
+  --aura-cyan: #a5e7ff;
+
+  --aura-glass: rgba(255, 255, 255, 0.085);
+  --aura-glass-hover: rgba(255, 255, 255, 0.13);
+  --aura-glass-strong: rgba(13, 20, 37, 0.76);
+
+  --aura-border: rgba(255, 255, 255, 0.20);
+  --aura-shadow: 0 12px 36px rgba(0, 0, 0, 0.20);
+}
+
+/* =========================================================
+   APPLICATION FOUNDATION
+========================================================= */
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #030711;
+}
+
+body {
+  color: var(--aura-text);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  color: var(--aura-text);
+  background: transparent !important;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+  width: 245px;
+  flex-shrink: 0;
+
+  background: rgba(255, 255, 255, 0.075) !important;
+  border-right: 1px solid var(--aura-border) !important;
+
+  backdrop-filter: blur(25px) saturate(145%);
+  -webkit-backdrop-filter: blur(25px) saturate(145%);
+
+  box-shadow: 8px 0 35px rgba(0, 0, 0, 0.13);
+}
+
+.sidebar,
+.sidebar * {
+  color: var(--aura-text);
+}
+
+.brand-icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--aura-gold);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+}
+
+.brand h2 {
+  color: #ffffff;
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.15);
+}
+
+.brand span,
+.eyebrow,
+.nav-label {
+  color: var(--aura-muted);
+}
+
+.nav-item {
+  color: var(--aura-muted);
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.nav-item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.10);
+  transform: translateX(3px);
+}
+
+.nav-item.active {
+  color: var(--aura-gold) !important;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 225, 168, 0.19),
+    rgba(255, 255, 255, 0.055)
+  ) !important;
+
+  border: 1px solid rgba(255, 225, 168, 0.22);
+  box-shadow: inset 3px 0 0 var(--aura-gold);
+}
+
+.sidebar-bottom {
+  color: var(--aura-muted);
+}
+
+/* =========================================================
+   MAIN CONTENT AND TOP BAR
+========================================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  background: transparent !important;
+}
+
+.topbar {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.topbar h1 {
+  color: #ffffff;
+  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.14);
+}
+
+.topbar p {
+  color: var(--aura-muted);
+}
+
+/* =========================================================
+   UNIVERSAL GLASS PANELS
+========================================================= */
+
+.metric-card,
+.panel,
+.status-banner,
+.impact-card,
+.cme-stat,
+.cme-event-card,
+.solar-stat-card,
+.solar-event-card,
+.prediction-stat-card,
+.prediction-event-card {
+  background: var(--aura-glass) !important;
+
+  border: 1px solid var(--aura-border) !important;
+  border-radius: 16px;
+
+  backdrop-filter: blur(19px) saturate(140%);
+  -webkit-backdrop-filter: blur(19px) saturate(140%);
+
+  box-shadow:
+    var(--aura-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.metric-card:hover,
+.panel:hover,
+.impact-card:hover,
+.cme-event-card:hover,
+.solar-event-card:hover,
+.prediction-event-card:hover {
+  background: var(--aura-glass-hover) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.25),
+    0 0 22px rgba(255, 224, 168, 0.07);
+
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   DASHBOARD TYPOGRAPHY
+========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+.section-heading h2,
+.panel-heading h3 {
+  color: #ffffff;
+}
+
+p {
+  color: var(--aura-muted);
+}
+
+.metric-label,
+.metric-description,
+.panel-description,
+.event-info span,
+.empty-state {
+  color: var(--aura-muted);
+}
+
+.metric-value {
+  color: var(--aura-gold);
+  text-shadow: 0 0 16px rgba(255, 226, 168, 0.15);
+}
+
+.metric-value small {
+  color: var(--aura-muted);
+}
+
+/* =========================================================
+   STATUS BANNER
+========================================================= */
+
+.status-banner {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+.status-symbol {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--aura-gold);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.status-banner h2 {
+  color: #ffffff;
+}
+
+.status-banner p {
+  color: var(--aura-muted);
+}
+
+.live-label {
+  color: #9ff3dc;
+}
+
+/* =========================================================
+   METRIC ICONS
+========================================================= */
+
+.metric-icon.orange {
+  color: #ffc18e;
+  background: rgba(255, 151, 82, 0.16);
+}
+
+.metric-icon.purple {
+  color: #d5b7ff;
+  background: rgba(174, 130, 255, 0.16);
+}
+
+.metric-icon.blue {
+  color: #a5e7ff;
+  background: rgba(83, 184, 255, 0.16);
+}
+
+.metric-icon.green {
+  color: #9ff3cf;
+  background: rgba(67, 211, 158, 0.15);
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+button {
+  transition: all 0.22s ease;
+}
+
+.refresh-button,
+.cme-refresh-button {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+}
+
+.refresh-button:hover,
+.cme-refresh-button:hover {
+  color: var(--aura-gold);
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 225, 168, 0.45);
+}
+
+button.primary,
+.primary-button {
+  color: #1b1720;
+  background: linear-gradient(
+    120deg,
+    #fff0cf,
+    #ffc47c
+  );
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+/* =========================================================
+   INPUTS AND FILTERS
+========================================================= */
+
+input,
+select,
+textarea,
+.cme-search,
+.solar-search,
+.cme-toolbar select,
+.solar-toolbar select {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.075) !important;
+  border: 1px solid rgba(255, 255, 255, 0.23) !important;
+  border-radius: 9px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(226, 235, 248, 0.62);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--aura-gold) !important;
+  box-shadow: 0 0 0 3px rgba(255, 225, 168, 0.12);
+}
+
+/* =========================================================
+   EVENTS AND EXPANDED DETAILS
+========================================================= */
+
+.event-row {
+  border-color: rgba(255, 255, 255, 0.13);
+}
+
+.event-icon {
+  background: rgba(255, 164, 99, 0.15);
+  color: var(--aura-orange);
+}
+
+.event-badge {
+  background: rgba(255, 164, 99, 0.15);
+  color: var(--aura-gold);
+}
+
+.cme-event-details,
+.solar-event-details {
+  background: rgba(5, 12, 27, 0.50) !important;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.cme-event-title-row h4,
+.solar-event-title h4,
+.prediction-event-info h4 {
+  color: #ffffff;
+}
+
+.cme-event-details h5,
+.solar-event-details h5 {
+  color: var(--aura-gold);
+}
+
+.cme-event-metrics strong,
+.cme-detail-grid strong,
+.solar-detail-grid strong,
+.prediction-detail-grid strong {
+  color: #ffffff;
+}
+
+/* =========================================================
+   INDIA MAP
+   Keep map tiles readable and opaque
+========================================================= */
+
+.india-map-container {
+  background: #101a30;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.station-popup {
+  color: #172033;
+}
+
+/* =========================================================
+   RISK AND STATUS INDICATORS
+========================================================= */
+
+.impact-status {
+  background: rgba(67, 211, 158, 0.15);
+  color: #9ff3cf;
+}
+
+.impact-status.watch {
+  background: rgba(255, 193, 100, 0.16);
+  color: #ffdc9e;
+}
+
+.impact-status.elevated {
+  background: rgba(255, 113, 133, 0.16);
+  color: #ffb2bd;
+}
+
+.prediction-risk-high {
+  color: #ffb4bd;
+  background: rgba(255, 90, 110, 0.17);
+}
+
+.prediction-risk-moderate {
+  color: #ffe0a4;
+  background: rgba(255, 190, 100, 0.16);
+}
+
+.prediction-risk-low {
+  color: #a4f1cf;
+  background: rgba(67, 211, 158, 0.15);
+}
+
+/* =========================================================
+   CHARTS
+========================================================= */
+
+.recharts-cartesian-grid line {
+  stroke: rgba(255, 255, 255, 0.16);
+}
+
+.recharts-text {
+  fill: #e0e8f5;
+}
+
+.recharts-default-tooltip {
+  color: #ffffff !important;
+  background: rgba(15, 23, 42, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 10px;
+}
+
+/* =========================================================
+   NOTICES
+========================================================= */
+
+.notice {
+  color: #c4edff;
+  background: rgba(88, 183, 255, 0.13);
+  border: 1px solid rgba(133, 213, 255, 0.20);
+}
+
+.error-notice {
+  background: rgba(255, 100, 120, 0.12);
+  border: 1px solid rgba(255, 150, 165, 0.24);
+  color: #ffd1d8;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+  color: var(--aura-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.38) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.38);
+  border-radius: 20px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1050px) {
+  .sidebar {
+    width: 220px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    padding: 24px 16px;
+    background: transparent !important;
+  }
+
+  .metric-card,
+  .panel,
+  .status-banner,
+  .impact-card {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+@media (max-width: 500px) {
+  .metric-card,
+  .panel,
+  .impact-card,
+  .cme-event-card,
+  .solar-event-card,
+  .prediction-event-card {
+    border-radius: 12px;
+  }
+
+  .topbar h1 {
+    font-size: 23px;
+  }
+}
+
+/* ==========================================
+   ASTRONEX HORIZONTAL NAVBAR
+========================================== */
+
+.app-shell {
+  display: block;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* TOP NAVBAR */
+
+.main-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  width: 100%;
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+  padding: 12px clamp(18px, 4vw, 56px);
+
+  background: rgba(7, 12, 28, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* BRAND */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* NAVIGATION */
+
+.navbar-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.2vw, 32px);
+  flex: 1;
+}
+
+/* NAVIGATION BUTTONS */
+
+.navbar-item {
+  position: relative;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  color: rgba(235, 242, 255, 0.72);
+
+  padding: 14px 2px;
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.navbar-item:hover {
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.navbar-item.active {
+  color: #ffffff !important;
+}
+
+/* ACTIVE UNDERLINE */
+
+.navbar-item::after {
+  content: "";
+
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: #f7a94b;
+  border-radius: 10px;
+
+  transition: width 0.25s ease;
+}
+
+.navbar-item.active::after {
+  width: 100%;
+}
+
+/* SYSTEM STATUS */
+
+.navbar-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  flex-shrink: 0;
+
+  color: #a7f3d0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+  width: 100%;
+  max-width: 1700px;
+
+  margin: 0 auto;
+  padding: 32px clamp(18px, 4vw, 56px);
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .main-navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+  }
+
+  .navbar-brand {
+    margin-right: auto;
+  }
+
+  .navbar-status {
+    margin-left: auto;
+  }
+
+  .navbar-navigation {
+    order: 3;
+    width: 100%;
+    flex: none;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .main-navbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .navbar-brand {
+    margin-right: 0;
+  }
+
+  .navbar-status {
+    font-size: 9px;
+  }
+
+  .navbar-navigation {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    gap: 22px;
+    padding: 0 2px;
+    scrollbar-width: none;
+  }
+
+  .navbar-navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navbar-item {
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .main-content {
+    padding: 22px 14px;
+  }
+}

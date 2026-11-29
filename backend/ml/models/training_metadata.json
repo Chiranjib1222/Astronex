@@ -1,0 +1,92 @@
+{
+    "model_name": "ASTRONEX Random Forest",
+    "model_type": "Scikit-learn RandomForestClassifier",
+    "trained_at": "2026-11-28T12:58:29.927179+00:00",
+    "dataset_file": "C:\\Users\\ASUS\\astronex\\backend\\ml\\data\\cme_training_data.csv",
+    "dataset_records": 77,
+    "features": [
+        "speed",
+        "half_angle",
+        "latitude",
+        "longitude",
+        "cme_type"
+    ],
+    "target": "risk_label",
+    "classes": [
+        "HIGH",
+        "LOW",
+        "MODERATE"
+    ],
+    "class_distribution": {
+        "LOW": 49,
+        "MODERATE": 25,
+        "HIGH": 3
+    },
+    "evaluation": {
+        "method": "Leave-One-Out Cross-Validation",
+        "accuracy": 0.4155844155844156,
+        "classification_report": {
+            "HIGH": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1-score": 0.0,
+                "support": 3.0
+            },
+            "LOW": {
+                "precision": 0.5833333333333334,
+                "recall": 0.5714285714285714,
+                "f1-score": 0.5773195876288659,
+                "support": 49.0
+            },
+            "MODERATE": {
+                "precision": 0.15384615384615385,
+                "recall": 0.16,
+                "f1-score": 0.1568627450980392,
+                "support": 25.0
+            },
+            "accuracy": 0.4155844155844156,
+            "macro avg": {
+                "precision": 0.24572649572649574,
+                "recall": 0.2438095238095238,
+                "f1-score": 0.24472744424230172,
+                "support": 77.0
+            },
+            "weighted avg": {
+                "precision": 0.4211621711621712,
+                "recall": 0.4155844155844156,
+                "f1-score": 0.4183146548216287,
+                "support": 77.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                0,
+                1,
+                2
+            ],
+            [
+                1,
+                28,
+                20
+            ],
+            [
+                2,
+                19,
+                4
+            ]
+        ],
+        "confusion_matrix_labels": [
+            "HIGH",
+            "LOW",
+            "MODERATE"
+        ]
+    },
+    "limitations": [
+        "Small historical training dataset",
+        "Only a few HIGH-risk examples",
+        "Cross-validation is preliminary",
+        "Model scores are not calibrated probabilities",
+        "Historical association does not prove CME causation",
+        "Not validated for operational space weather forecasting"
+    ]
+}

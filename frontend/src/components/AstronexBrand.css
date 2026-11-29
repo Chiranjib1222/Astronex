@@ -1,0 +1,580 @@
+
+/* ==========================================
+   ASTRONEX BRAND SYSTEM
+========================================== */
+
+.astronex-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.astronex-brand.compact {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.astronex-logo {
+  position: relative;
+  width: 125px;
+  height: 125px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.astronex-brand.compact .astronex-logo {
+  width: 48px;
+  height: 48px;
+}
+
+/* ==========================================
+   CENTRAL SUN
+========================================== */
+
+.logo-sun {
+  position: absolute;
+  width: 27%;
+  height: 27%;
+  border-radius: 50%;
+  z-index: 5;
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #fff9d8 0%,
+      #fff1a6 20%,
+      #ffbd43 48%,
+      #f97316 75%,
+      #c2410c 100%
+    );
+  box-shadow:
+    0 0 12px rgba(255, 190, 70, 0.95),
+    0 0 28px rgba(249, 115, 22, 0.8),
+    0 0 55px rgba(249, 115, 22, 0.35);
+}
+
+.logo-sun-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.8),
+    transparent 65%
+  );
+}
+
+.logo-sun-corona {
+  position: absolute;
+  inset: -45%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 183, 77, 0.25);
+  box-shadow:
+    0 0 15px rgba(255, 183, 77, 0.3),
+    inset 0 0 12px rgba(255, 183, 77, 0.2);
+  animation: corona-pulse 3s ease-in-out infinite;
+}
+
+.logo-center-glow {
+  position: absolute;
+  width: 55%;
+  height: 55%;
+  border-radius: 50%;
+  background: rgba(249, 115, 22, 0.14);
+  filter: blur(15px);
+  z-index: 1;
+}
+
+/* ==========================================
+   ORBIT RINGS
+========================================== */
+
+.logo-orbit {
+  position: absolute;
+  width: 100%;
+  height: 38%;
+  left: 0;
+  top: 31%;
+  border: 1px solid rgba(125, 211, 252, 0.68);
+  border-radius: 50%;
+  transform-origin: center;
+  box-shadow:
+    0 0 7px rgba(56, 189, 248, 0.14),
+    inset 0 0 7px rgba(56, 189, 248, 0.08);
+}
+
+.logo-orbit-one {
+  transform: rotate(0deg);
+  animation: orbit-spin-one 8s linear infinite;
+}
+
+.logo-orbit-two {
+  transform: rotate(60deg);
+  border-color: rgba(167, 139, 250, 0.7);
+  animation: orbit-spin-two 11s linear infinite;
+}
+
+.logo-orbit-three {
+  transform: rotate(120deg);
+  border-color: rgba(45, 212, 191, 0.65);
+  animation: orbit-spin-three 14s linear infinite;
+}
+
+.logo-orbit-four {
+  width: 83%;
+  height: 32%;
+  left: 8.5%;
+  top: 34%;
+  transform: rotate(30deg);
+  border-color: rgba(251, 191, 36, 0.55);
+  animation: orbit-spin-four 17s linear infinite reverse;
+}
+
+/* ==========================================
+   ORBITING PLANETS
+========================================== */
+
+.orbit-planet {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.planet-one {
+  width: 9px;
+  height: 9px;
+  left: 50%;
+  top: 0;
+  background: #38bdf8;
+  box-shadow: 0 0 12px #38bdf8;
+}
+
+.planet-two {
+  width: 8px;
+  height: 8px;
+  left: 50%;
+  top: 0;
+  background: #a78bfa;
+  box-shadow: 0 0 12px #a78bfa;
+}
+
+.planet-three {
+  width: 7px;
+  height: 7px;
+  left: 50%;
+  top: 0;
+  background: #2dd4bf;
+  box-shadow: 0 0 12px #2dd4bf;
+}
+
+.planet-four {
+  width: 6px;
+  height: 6px;
+  left: 50%;
+  top: 0;
+  background: #fbbf24;
+  box-shadow: 0 0 12px #fbbf24;
+}
+
+/* ==========================================
+   ROTATION ANIMATIONS
+========================================== */
+
+@keyframes orbit-spin-one {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-two {
+  from {
+    transform: rotate(60deg);
+  }
+  to {
+    transform: rotate(420deg);
+  }
+}
+
+@keyframes orbit-spin-three {
+  from {
+    transform: rotate(120deg);
+  }
+  to {
+    transform: rotate(480deg);
+  }
+}
+
+@keyframes orbit-spin-four {
+  from {
+    transform: rotate(30deg);
+  }
+  to {
+    transform: rotate(390deg);
+  }
+}
+
+@keyframes corona-pulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   WORDMARK
+========================================== */
+
+.astronex-wordmark h2 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  line-height: 1.2;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+}
+
+.astronex-wordmark span {
+  display: block;
+  margin-top: 7px;
+  color: #7dd3fc;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  white-space: nowrap;
+}
+
+.astronex-brand.compact .astronex-wordmark h2 {
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.astronex-brand.compact .astronex-wordmark span {
+  display: none;
+}
+
+/* ==========================================
+   SPLASH SCREEN
+========================================== */
+
+.astronex-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #172c4b 0%,
+      #0b1730 38%,
+      #050b18 75%,
+      #020611 100%
+    );
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.6s ease,
+    visibility 0.6s ease;
+}
+
+.astronex-splash.splash-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ==========================================
+   SPLASH BACKGROUND EFFECTS
+========================================== */
+
+.splash-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 20% 70%, #7dd3fc 99%, transparent),
+    radial-gradient(1px 1px at 35% 40%, white 99%, transparent),
+    radial-gradient(2px 2px at 50% 15%, white 99%, transparent),
+    radial-gradient(1px 1px at 70% 60%, #c4b5fd 99%, transparent),
+    radial-gradient(2px 2px at 85% 30%, white 99%, transparent),
+    radial-gradient(1px 1px at 90% 85%, #7dd3fc 99%, transparent);
+  background-size: 350px 350px;
+  animation: stars-drift 35s linear infinite;
+}
+
+.splash-nebula {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(56, 189, 248, 0.12),
+      rgba(99, 102, 241, 0.06) 40%,
+      transparent 70%
+    );
+  filter: blur(30px);
+  animation: nebula-pulse 5s ease-in-out infinite;
+}
+
+@keyframes stars-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-350px);
+  }
+}
+
+@keyframes nebula-pulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   SPLASH CONTENT
+========================================== */
+
+.splash-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: splash-appear 1s ease both;
+}
+
+.splash-content .astronex-brand {
+  flex-direction: column;
+  gap: 22px;
+}
+
+.splash-content .astronex-logo {
+  width: 190px;
+  height: 190px;
+}
+
+.splash-content .astronex-wordmark {
+  text-align: center;
+}
+
+.splash-content .astronex-wordmark h2 {
+  font-size: 38px;
+  letter-spacing: 8px;
+}
+
+.splash-content .astronex-wordmark span {
+  display: none;
+}
+
+.splash-divider {
+  width: 180px;
+  height: 1px;
+  margin-top: 28px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #38bdf8,
+    #a78bfa,
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+}
+
+.splash-subtitle {
+  margin: 20px 0 0;
+  color: #a5c7e8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.splash-loading {
+  display: flex;
+  gap: 7px;
+  margin-top: 35px;
+}
+
+.splash-loading span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px #38bdf8;
+  animation: loading-dot 1s ease-in-out infinite;
+}
+
+.splash-loading span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.splash-loading span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes loading-dot {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-7px);
+    opacity: 1;
+  }
+}
+
+.splash-status {
+  margin-top: 13px;
+  color: #64748b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.splash-footer {
+  position: absolute;
+  bottom: 28px;
+  color: #64748b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* ==========================================
+   SPLASH ENTRY
+========================================== */
+
+@keyframes splash-appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+  .splash-content .astronex-logo {
+    width: 150px;
+    height: 150px;
+  }
+
+  .splash-content .astronex-wordmark h2 {
+    font-size: 29px;
+    letter-spacing: 6px;
+  }
+
+  .splash-subtitle {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .astronex-brand.compact .astronex-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .astronex-brand.compact .astronex-wordmark h2 {
+    font-size: 15px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-orbit,
+  .logo-sun-corona,
+  .splash-stars,
+  .splash-nebula,
+  .splash-loading span,
+  .splash-content {
+    animation: none !important;
+  }
+
+  .astronex-splash {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   FIXED SPLASH SCREEN LAYER
+========================================== */
+
+.app-shell .astronex-splash {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100dvh;
+
+  z-index: 100000 !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  /* Independent splash background */
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(100, 43, 22, 0.95) 0%,
+      rgba(20, 20, 43, 0.98) 38%,
+      #030611 78%
+    ) !important;
+}
+
+.app-shell .astronex-splash .splash-stars {
+  z-index: -1;
+  pointer-events: none;
+}
+
+.app-shell .astronex-splash .splash-nebula {
+  z-index: -1;
+  pointer-events: none;
+}
+
+.app-shell .astronex-splash .splash-content {
+  position: relative;
+  z-index: 2;
+}
+
+.app-shell .astronex-splash .splash-footer {
+  z-index: 2;
+}
+
+.app-shell .astronex-splash.splash-exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

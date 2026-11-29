@@ -1,0 +1,28 @@
+
+/* Full-screen space video */
+.video-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Cinematic dark overlay */
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(3, 7, 20, 0.35);
+}
+
+/* Keep dashboard above video and overlay */
+.app-shell > *:not(.video-background) {
+  position: relative;
+  z-index: 2;
+}

@@ -1,0 +1,245 @@
+{
+    "project": "ASTRONEX",
+    "experiment": "Three Model Chronological Comparison",
+    "dataset_records": 78,
+    "features": [
+        "speed",
+        "half_angle",
+        "latitude",
+        "longitude",
+        "cme_type"
+    ],
+    "target": "risk_label",
+    "validation": "Chronological 80/20 split",
+    "class_order": [
+        "HIGH",
+        "LOW",
+        "MODERATE"
+    ],
+    "training_records": 62,
+    "testing_records": 16,
+    "training_class_distribution": {
+        "LOW": 40,
+        "MODERATE": 19,
+        "HIGH": 3
+    },
+    "testing_class_distribution": {
+        "LOW": 10,
+        "MODERATE": 6
+    },
+    "existing_production_rf_accuracy": 1.0,
+    "results": [
+        {
+            "model": "Random Forest",
+            "accuracy": 0.5625,
+            "balanced_accuracy": 0.5166666666666666,
+            "macro_f1": 0.3434343434343434,
+            "high_risk_recall": null,
+            "high_risk_test_support": 0,
+            "classification_report": {
+                "HIGH": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 0.0
+                },
+                "LOW": {
+                    "precision": 0.6363636363636364,
+                    "recall": 0.7,
+                    "f1-score": 0.6666666666666666,
+                    "support": 10.0
+                },
+                "MODERATE": {
+                    "precision": 0.4,
+                    "recall": 0.3333333333333333,
+                    "f1-score": 0.36363636363636365,
+                    "support": 6.0
+                },
+                "accuracy": 0.5625,
+                "macro avg": {
+                    "precision": 0.34545454545454546,
+                    "recall": 0.3444444444444444,
+                    "f1-score": 0.3434343434343434,
+                    "support": 16.0
+                },
+                "weighted avg": {
+                    "precision": 0.5477272727272727,
+                    "recall": 0.5625,
+                    "f1-score": 0.553030303030303,
+                    "support": 16.0
+                }
+            },
+            "confusion_matrix": [
+                [
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    7,
+                    3
+                ],
+                [
+                    0,
+                    4,
+                    2
+                ]
+            ],
+            "test_records": 16,
+            "test_class_distribution": {
+                "LOW": 10,
+                "MODERATE": 6
+            },
+            "classes": [
+                "HIGH",
+                "LOW",
+                "MODERATE"
+            ]
+        },
+        {
+            "model": "XGBoost",
+            "accuracy": 0.5625,
+            "balanced_accuracy": 0.5166666666666666,
+            "macro_f1": 0.3434343434343434,
+            "high_risk_recall": null,
+            "high_risk_test_support": 0,
+            "classification_report": {
+                "HIGH": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 0.0
+                },
+                "LOW": {
+                    "precision": 0.6363636363636364,
+                    "recall": 0.7,
+                    "f1-score": 0.6666666666666666,
+                    "support": 10.0
+                },
+                "MODERATE": {
+                    "precision": 0.4,
+                    "recall": 0.3333333333333333,
+                    "f1-score": 0.36363636363636365,
+                    "support": 6.0
+                },
+                "accuracy": 0.5625,
+                "macro avg": {
+                    "precision": 0.34545454545454546,
+                    "recall": 0.3444444444444444,
+                    "f1-score": 0.3434343434343434,
+                    "support": 16.0
+                },
+                "weighted avg": {
+                    "precision": 0.5477272727272727,
+                    "recall": 0.5625,
+                    "f1-score": 0.553030303030303,
+                    "support": 16.0
+                }
+            },
+            "confusion_matrix": [
+                [
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    7,
+                    3
+                ],
+                [
+                    0,
+                    4,
+                    2
+                ]
+            ],
+            "test_records": 16,
+            "test_class_distribution": {
+                "LOW": 10,
+                "MODERATE": 6
+            },
+            "classes": [
+                "HIGH",
+                "LOW",
+                "MODERATE"
+            ]
+        },
+        {
+            "model": "Logistic Regression",
+            "accuracy": 0.1875,
+            "balanced_accuracy": 0.21666666666666667,
+            "macro_f1": 0.12777777777777777,
+            "high_risk_recall": null,
+            "high_risk_test_support": 0,
+            "classification_report": {
+                "HIGH": {
+                    "precision": 0.0,
+                    "recall": 0.0,
+                    "f1-score": 0.0,
+                    "support": 0.0
+                },
+                "LOW": {
+                    "precision": 0.2,
+                    "recall": 0.1,
+                    "f1-score": 0.13333333333333333,
+                    "support": 10.0
+                },
+                "MODERATE": {
+                    "precision": 0.2,
+                    "recall": 0.3333333333333333,
+                    "f1-score": 0.25,
+                    "support": 6.0
+                },
+                "accuracy": 0.1875,
+                "macro avg": {
+                    "precision": 0.13333333333333333,
+                    "recall": 0.14444444444444446,
+                    "f1-score": 0.12777777777777777,
+                    "support": 16.0
+                },
+                "weighted avg": {
+                    "precision": 0.2,
+                    "recall": 0.1875,
+                    "f1-score": 0.17708333333333331,
+                    "support": 16.0
+                }
+            },
+            "confusion_matrix": [
+                [
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    1,
+                    1,
+                    8
+                ],
+                [
+                    0,
+                    4,
+                    2
+                ]
+            ],
+            "test_records": 16,
+            "test_class_distribution": {
+                "LOW": 10,
+                "MODERATE": 6
+            },
+            "classes": [
+                "HIGH",
+                "LOW",
+                "MODERATE"
+            ]
+        }
+    ],
+    "limitations": [
+        "Small historical dataset",
+        "Only three HIGH-risk training examples",
+        "Current chronological test set contains no HIGH-risk examples",
+        "HIGH-risk recall cannot be evaluated on this test set",
+        "Results are preliminary",
+        "Not a validated operational space-weather forecast"
+    ]
+}

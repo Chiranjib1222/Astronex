@@ -1,0 +1,147 @@
+{
+    "experiment": "ASTRONEX Expanding-Window Validation",
+    "dataset_records": 78,
+    "development_records": 62,
+    "reserved_final_test_records": 16,
+    "fold_count": 3,
+    "features": [
+        "speed",
+        "half_angle",
+        "latitude",
+        "longitude",
+        "cme_type"
+    ],
+    "target": "risk_label",
+    "class_order": [
+        "HIGH",
+        "LOW",
+        "MODERATE"
+    ],
+    "models": [
+        {
+            "model": "Random Forest",
+            "folds": [
+                {
+                    "accuracy": 0.3,
+                    "balanced_accuracy": 0.48333333333333334,
+                    "macro_f1": 0.30158730158730157,
+                    "high_support": 1,
+                    "high_recall": 1.0,
+                    "fold": 1
+                },
+                {
+                    "accuracy": 0.5,
+                    "balanced_accuracy": 0.45238095238095233,
+                    "macro_f1": 0.30036630036630035,
+                    "high_support": 0,
+                    "high_recall": null,
+                    "fold": 2
+                },
+                {
+                    "accuracy": 0.4,
+                    "balanced_accuracy": 0.27777777777777773,
+                    "macro_f1": 0.27705627705627706,
+                    "high_support": 1,
+                    "high_recall": 0.0,
+                    "fold": 3
+                }
+            ],
+            "summary": {
+                "accuracy": 0.4000000000000001,
+                "accuracy_std": 0.08164965809277261,
+                "balanced_accuracy": 0.40449735449735447,
+                "balanced_accuracy_std": 0.09049088651957113,
+                "macro_f1": 0.29300329300329303,
+                "macro_f1_std": 0.011287255326435121,
+                "high_evaluable_folds": 2,
+                "mean_high_recall": 0.5
+            }
+        },
+        {
+            "model": "XGBoost",
+            "folds": [
+                {
+                    "accuracy": 0.3,
+                    "balanced_accuracy": 0.48333333333333334,
+                    "macro_f1": 0.30158730158730157,
+                    "high_support": 1,
+                    "high_recall": 1.0,
+                    "fold": 1
+                },
+                {
+                    "accuracy": 0.5,
+                    "balanced_accuracy": 0.45238095238095233,
+                    "macro_f1": 0.30036630036630035,
+                    "high_support": 0,
+                    "high_recall": null,
+                    "fold": 2
+                },
+                {
+                    "accuracy": 0.4,
+                    "balanced_accuracy": 0.27777777777777773,
+                    "macro_f1": 0.27705627705627706,
+                    "high_support": 1,
+                    "high_recall": 0.0,
+                    "fold": 3
+                }
+            ],
+            "summary": {
+                "accuracy": 0.4000000000000001,
+                "accuracy_std": 0.08164965809277261,
+                "balanced_accuracy": 0.40449735449735447,
+                "balanced_accuracy_std": 0.09049088651957113,
+                "macro_f1": 0.29300329300329303,
+                "macro_f1_std": 0.011287255326435121,
+                "high_evaluable_folds": 2,
+                "mean_high_recall": 0.5
+            }
+        },
+        {
+            "model": "Logistic Regression",
+            "folds": [
+                {
+                    "accuracy": 0.5,
+                    "balanced_accuracy": 0.6,
+                    "macro_f1": 0.38888888888888884,
+                    "high_support": 1,
+                    "high_recall": 1.0,
+                    "fold": 1
+                },
+                {
+                    "accuracy": 0.4,
+                    "balanced_accuracy": 0.47619047619047616,
+                    "macro_f1": 0.2814814814814815,
+                    "high_support": 0,
+                    "high_recall": null,
+                    "fold": 2
+                },
+                {
+                    "accuracy": 0.3,
+                    "balanced_accuracy": 0.16666666666666666,
+                    "macro_f1": 0.1818181818181818,
+                    "high_support": 1,
+                    "high_recall": 0.0,
+                    "fold": 3
+                }
+            ],
+            "summary": {
+                "accuracy": 0.39999999999999997,
+                "accuracy_std": 0.08164965809277261,
+                "balanced_accuracy": 0.4142857142857143,
+                "balanced_accuracy_std": 0.18224268454327303,
+                "macro_f1": 0.28406285072951737,
+                "macro_f1_std": 0.08455596581391787,
+                "high_evaluable_folds": 2,
+                "mean_high_recall": 0.5
+            }
+        }
+    ],
+    "limitations": [
+        "Small historical dataset",
+        "Only three HIGH-risk records",
+        "HIGH recall may not be evaluable in every fold",
+        "Results are preliminary",
+        "Final chronological test period was reserved",
+        "Global Kp labels do not prove individual CME causation"
+    ]
+}
