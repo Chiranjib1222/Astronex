@@ -1,21 +1,43 @@
 
-const API_BASE_URL =
+const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
-  "http://127.0.0.1:8000";
+  "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
+
+// Common API request handler
+async function apiRequest(endpoint) {
+  const url = `${API_BASE_URL}${endpoint}`;
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error(
+        `Backend error (${response.status}): ${response.statusText}`
+      );
+    }
+
+    return await response.json();
+
+  } catch (error) {
+    console.error(`API request failed: ${url}`, error);
+
+    if (error instanceof TypeError) {
+      throw new Error(
+        `Unable to connect to ASTRONEX backend. Check backend status, API URL, and CORS configuration.`
+      );
+    }
+
+    throw error;
+  }
+}
 
 // Fetch complete space weather overview
 export async function getSpaceWeatherOverview() {
-  const response = await fetch(
-    `${API_BASE_URL}/api/space-weather/overview`
+  const data = await apiRequest(
+    "/api/space-weather/overview"
   );
 
-  if (!response.ok) {
-    throw new Error(`Backend error: ${response.status}`);
-  }
-
-  const data = await response.json();
-
-  // Debugging logs for Solar Wind Speed
   console.log("API RESPONSE:", data);
   console.log("API SOLAR WIND:", data.solar_wind);
 
@@ -24,27 +46,14 @@ export async function getSpaceWeatherOverview() {
 
 // Production CME impact prediction endpoint
 export async function getCMEImpactPredictions() {
-  const response = await fetch(
-    `${API_BASE_URL}/api/prediction/cme-impact`
+  return await apiRequest(
+    "/api/prediction/cme-impact"
   );
-
-  if (!response.ok) {
-    throw new Error(`Prediction API error: ${response.status}`);
-  }
-
-  return await response.json();
 }
 
-// Separate experimental V2 endpoint.
-// Does not replace the production prediction endpoint.
+// Experimental V2 prediction endpoint
 export async function getCMEImpactPredictionsV2() {
-  const response = await fetch(
-    `${API_BASE_URL}/api/prediction/cme-impact-v2`
+  return await apiRequest(
+    "/api/prediction/cme-impact-v2"
   );
-
-  if (!response.ok) {
-    throw new Error(`V2 Prediction API error: ${response.status}`);
-  }
-
-  return await response.json();
 }
